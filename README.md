@@ -14,7 +14,7 @@ The case, rings, and holder are sold separetly, and they come empty.
 
 #### About
 
-Open the **Master Keyrings Case** (a 3x2 item) to see a unique slot for each keyring, categorized per map, and one slot for the master keycard holder, which houses all the keycards in the game. Under the double row of keyrings and holder, sits an 8x5 overflow grid for spare keys, modded keys, keycards, money, coins, and dogtags.
+Open the **Master Keyrings Case** (a 3x2 item) to see a unique slot for each keyring, categorized per map, and one slot for the master keycard holder, which houses all the keycards in the game. Under that double row sits a third row with four wallet and currency pockets and three dogtag pockets. Below that is an 8x4 overflow grid for spare keys, modded keys, keycards, money, coins, and dogtags. Empty unique slots show a faded item icon so the pocket type is easy to read.
 
 The empty case, rings, and holder are banned from the flea. They are sold at LL1 as barters by the trader that I personally thought fits the best on a lore basis.
 
@@ -24,15 +24,18 @@ The empty case, rings, and holder are banned from the flea. They are sold at LL1
 - Map keyrings for Factory, Customs, Woods, Shoreline, Interchange, Reserve, Labs, Lighthouse, Streets, Ground Zero, Labyrinth, and Terminal. Each ring uses the custom `keyring.bundle` model that is packaged with the mod and has a unique slot for every matching vanilla key of the respective map.
 - Ohter keyring to act as catch-all for all the non-map specific keys.
 - Master Keycard Holder with a unique slot for every keycard.
+- Four wallet and currency pockets that accept money and wallets. Place RUB, EUR, USD, GP, or a wallet yourself and use the vanilla item label to mark each pocket.
+- Three dogtag pockets that accept dogtags and dogtag cases. Sort USEC, BEAR, BD, or other tags the same way, with vanilla item labels.
+- Empty unique slots show a faded vanilla item icon for the keyring, holder, wallet, or dogtag that belongs there.
 - Overflow grid that accepts spare keys, modded keys, keycards, money, coins, and dogtags.
 - Linked search on an empty keyring or holder slot filters the flea to that slot's key or keycard. You can also just linked search the whole keyring or holder itself and you will get all linked keys/cards.
-- The keyrings and keycard holder are Flea Banned, and the way to get them is through trader barters available at LL1. Each keyring and the holder cost goods worth about 2,000,000₽. The master case costs goods worth about 5,000,000₽. (these values are derived from Fums' BetterFlea. Thanks!)
+- The keyrings and keycard holder are Flea Banned, and the way to get them is through trader barters available at LL1. Each keyring and the holder cost goods worth about 800,000₽. The master case costs goods worth about 2,000,000₽. (these values are derived from Fums' BetterFlea. Thanks!)
 
 ![ingame](https://i.imgur.com/SvqtAnl.png)
 
-> **Current release — v1.0.0**
+> **Current release — v1.1.0**
 >
-> This is the first release. The case layout, unique slots, flea blacklist, and trader barters are in place.
+> The Master Keyrings Case now has a third row with four wallet and currency pockets and three dogtag pockets, an 8x4 overflow grid, faded icons on empty unique slots, and a fix for clipped money stack labels. Keyring and holder barters now target about 800,000₽, and the master case targets about 2,000,000₽.
 
 {.is-info}
 
@@ -68,7 +71,7 @@ A modded mechanical key is sorted onto a map ring when its name or description m
 
 ### Getting started
 
-Buy the empty case from Jaeger, then buy the rings and holder from the traders below. Put each ring in its matching case pocket. Open a ring or the holder to see which keys and cards you still need. Linked search on an empty slot opens the flea filtered to that key or card.
+Buy the empty case from Jaeger, then buy the rings and holder from the traders below. Put each ring in its matching case pocket. Use the third row for wallets, currencies, and dogtags, and label those pockets yourself. Open a ring or the holder to see which keys and cards you still need. Linked search on an empty slot opens the flea filtered to that key or card.
 
 | Trader | Items |
 | --- | --- |
@@ -82,137 +85,116 @@ Buy the empty case from Jaeger, then buy the rings and holder from the traders b
 
 Barter totals use BetterFlea last prices from 2026-12-29. Flea prices move, so the live value of a trade can drift from these numbers.
 
-**Master Keyrings Case** — about 5,002,056₽
+**Master Keyrings Case** — about 2,002,078₽
 
-- 1 Key tool
-- 1 Red Rebel ice pick
 - 1 Graphics card
 - 1 LEDX Skin Transilluminator
 - 1 Intelligence folder
 
-**Master Keycard Holder** — about 2,026,306₽
+**Master Keycard Holder** — about 826,347₽
 
-- 1 TerraGroup Labs keycard (Green)
 - 1 TerraGroup "Blue Folders" materials
-- 1 TerraGroup Labs keycard (Yellow)
 - 1 Intelligence folder
-- 1 TerraGroup Labs access keycard
+- 1 Tetriz portable game console
+- 1 SAS drive
 
-**Factory Keyring** — about 1,982,123₽
+**Factory Keyring** — about 818,873₽
 
-- 1 Graphics card
 - 1 Metal fuel tank
 - 2 Expeditionary fuel tank
 - 1 6-STEN-140-M military battery
 - 2 Fuel conditioner
 
-**Customs Keyring** — about 1,986,166₽
+**Customs Keyring** — about 815,179₽
 
-- 1 Graphics card
+- 1 TerraGroup "Blue Folders" materials
 - 2 Intelligence folder
-- 1 Folder of reports for Skier
-- 1 Bottle of Fierce Hatchling moonshine
-- 2 Slim diary
 
-**Woods Keyring** — about 2,006,870₽
+**Woods Keyring** — about 796,267₽
 
-- 1 Red Rebel ice pick
-- 2 Bottle of Fierce Hatchling moonshine
-- 2 Expeditionary fuel tank
+- 1 Metal fuel tank
+- 1 6-STEN-140-M military battery
+- 1 GreenBat lithium battery
+- 1 Expeditionary fuel tank
 - 1 Topographic survey maps
 
-**Shoreline Keyring** — about 1,969,436₽
+**Shoreline Keyring** — about 808,551₽
 
-- 2 LEDX Skin Transilluminator
-- 1 Portable defibrillator
-- 1 Ibuprofen painkillers
-- 1 Surv12 field surgical kit
+- 1 LEDX Skin Transilluminator
 - 1 Ophthalmoscope
-- 1 Grizzly medical kit
-- 1 CMS surgical kit
+- 1 Bottle of saline solution
 
-**Interchange Keyring** — about 1,984,682₽
+**Interchange Keyring** — about 831,333₽
 
-- 1 Graphics card
-- 1 Ultralink satellite communication module
+- 1 Phased array element
+- 1 Intelligence folder
+- 1 GreenBat lithium battery
 - 1 VPX Flash Storage Module
 - 1 Tetriz portable game console
 - 1 SAS drive
 - 1 SSD drive
-- 1 Broken GPhone X smartphone
-- 1 Portable Powerbank
 
-**Reserve Keyring** — about 2,006,111₽
+**Reserve Keyring** — about 807,149₽
 
-- 1 Graphics card
 - 2 6-STEN-140-M military battery
 - 1 Phased array element
 - 1 Military COFDM Wireless Signal Transmitter
 - 1 Military power filter
 - 1 Iridium military thermal vision module
-- 1 Military cable
 
-**Labs Keyring** — about 1,989,646₽
+**Labs Keyring** — about 825,172₽
 
-- 1 TerraGroup Labs keycard (Blue)
 - 1 TerraGroup "Blue Folders" materials
-- 1 SSD with TerraGroup evidence
-- 1 VPX Flash Storage Module
-- 1 Tetriz portable game console
+- 1 Intelligence folder
 - 1 Military flash drive
-- 1 Virtex programmable processor
-- 1 UHF RFID Reader
 - 1 SAS drive
-- 1 Secure Flash drive
 
-**Lighthouse Keyring** — about 2,009,802₽
+**Lighthouse Keyring** — about 811,029₽
 
-- 1 Graphics card
-- 1 Ultralink satellite communication module
-- 1 Canister with purified water
+- 1 Metal fuel tank
+- 1 6-STEN-140-M military battery
 - 1 Military COFDM Wireless Signal Transmitter
 - 1 Water filter
 - 1 Iridium military thermal vision module
 - 1 Geiger-Muller counter
 - 1 Military cable
 
-**Streets Keyring** — about 2,011,574₽
+**Streets Keyring** — about 821,692₽
 
-- 1 Graphics card
 - 1 TerraGroup "Blue Folders" materials
 - 1 Intelligence folder
 - 1 Bronze lion figurine
-- 1 Chain with Prokill medallion
+- 1 SAS drive
 
-**Ground Zero Keyring** — about 1,999,391₽
+**Ground Zero Keyring** — about 821,142₽
 
-- 1 Graphics card
 - 1 Metal fuel tank
-- 1 Bottle of Fierce Hatchling moonshine
 - 1 Expeditionary fuel tank
+- 1 GreenBat lithium battery
+- 1 Electric drill
 - 1 Hand drill
 - 1 Electric motor
 - 1 Toolset
 - 1 Power supply unit
-- 1 Car battery
 
-**Labyrinth Keyring** — about 1,998,928₽
+**Labyrinth Keyring** — about 804,079₽
 
-- 1 Red Rebel ice pick
-- 1 UVSR Taiga-1 survival machete
+- 1 FP-100 filter absorber
+- 1 Metal fuel tank
 - 1 Expeditionary fuel tank
+- 1 Water filter
+- 1 Topographic survey maps
 
-**Terminal Keyring** — about 2,002,305₽
+**Terminal Keyring** — about 794,355₽
 
-- 1 Graphics card
 - 2 Metal fuel tank
 - 1 Special 40-degree fuel
-- 1 Expeditionary fuel tank
+- 1 Water filter
 
-**Other Keyring** — about 1,978,286₽
+**Other Keyring** — about 791,033₽
 
-- 1 Graphics card
-- 1 Keycard holder case
+- 1 TerraGroup "Blue Folders" materials
+- 1 VPX Flash Storage Module
 - 1 Tetriz portable game console
 - 1 SAS drive
 
@@ -225,6 +207,10 @@ The next server start adds the empty case, rings, and holder, bans them from the
 **Are the case, rings, and holder sold filled?**
 
 No. Every offer is empty. You fill the unique slots yourself.
+
+**What goes in the wallet and dogtag pockets?**
+
+Each wallet pocket accepts money and wallets. Each dogtag pocket accepts dogtags and dogtag cases. The case does not assign RUB, EUR, USD, GP, USEC, BEAR, or BD for you. Put the items where you want them and use the vanilla item label to mark the pocket.
 
 **Can I sell them on the flea?**
 

@@ -1,11 +1,12 @@
 using BepInEx;
 using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
+using Il2CppInterop.Runtime.Injection;
 using SPTushonka.Reflection.Patching;
 
 namespace Dark.Keyrings.Client;
 
-[BepInPlugin("com.dark.keyrings", "Keyrings", "1.0.0")]
+[BepInPlugin("com.dark.keyrings", "Keyrings", "1.1.0")]
 [BepInDependency("com.sptushonka.core")]
 public class Plugin : BasePlugin
 {
@@ -14,6 +15,7 @@ public class Plugin : BasePlugin
     public override void Load()
     {
         Logger = Log;
+        ClassInjector.RegisterTypeInIl2Cpp<MasterCaseSlotIcon>();
         new LoggerBonePatch().Enable();
         new MissingSlotViewPatch().Enable();
         new KeyringWindowWidthPatch().Enable();

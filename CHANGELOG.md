@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.0 - 2026-12-29
+
+### Added
+
+- Four wallet and currency pockets on a third row of the Master Keyrings Case. Each pocket accepts money and wallets, so RUB, EUR, USD, GP, or a wallet can be placed and labeled by hand.
+- Three dogtag pockets on that same row. Each pocket accepts dogtags and dogtag cases, so USEC, BEAR, BD, or other tags can be sorted with vanilla item labels.
+- Faded vanilla item icons on empty unique slots. Keyring and holder pockets show that pocket's item icon, wallet pockets show the Simple wallet icon, and dogtag pockets show the USEC dogtag icon. The icon hides when the slot is filled.
+
+### Changed
+
+- Overflow grid reduced from 8x5 to 8x4 to make room for the wallet and dogtag row.
+- Keyring and keycard holder barters now target about 800,000₽ instead of 2,000,000₽. The master case barter now targets about 2,000,000₽ instead of 5,000,000₽.
+- Barter requirements use ordinary handbook barter items. Task items, keys, weapons, and provisions are not used.
+
+### Fixed
+
+- Money stack values in the overflow grid were clipped depending on the slot and nearby items. Item views now keep their own layout, so the stack label can draw in full.
+
 ## 1.0.0 - 2026-12-29
 
 First release for SPT 5.0.

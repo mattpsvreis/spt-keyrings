@@ -34,6 +34,8 @@ public class KeyringsLoader(
         var keycards = CollectKeycards(locales);
         var dogtags = CollectDogtags();
         var coins = CollectCoins(locales);
+        var wallets = CollectNamedItems(locales, "wallet");
+        var dogtagCases = CollectNamedItems(locales, "dogtag case");
 
         foreach (var map in MapCatalog.Maps)
         {
@@ -63,12 +65,12 @@ public class KeyringsLoader(
             fleaPrice: Prices.KeycardHolder);
         logger.Info($"Keyrings: Master Keycard Holder has {keycards.Count} unique keycard slots.");
 
-        CreateMasterCase(dogtags, coins);
+        CreateMasterCase(dogtags, coins, wallets, dogtagCases);
         AllowCustomItemsInContainers();
         BanFromFlea();
         AddTraderOffers();
 
-        logger.Success($"Keyrings loaded: master case, {MapCatalog.Maps.Length} map keyrings, and a master keycard holder. Overflow accepts keys, money, {coins.Count} coin types, and {dogtags.Count} dogtag types.");
+        logger.Success($"Keyrings loaded: master case, {MapCatalog.Maps.Length} map keyrings, and a master keycard holder. Wallet slots accept money and {wallets.Count} wallets. Dogtag slots accept {dogtags.Count} dogtag types and {dogtagCases.Count} dogtag cases. Overflow accepts keys, money, {coins.Count} coin types, and {dogtags.Count} dogtag types.");
         return Task.CompletedTask;
     }
 
@@ -144,7 +146,12 @@ public class KeyringsLoader(
 
     private List<MongoId> CollectCoins(Dictionary<string, string> locales)
     {
-        var coins = new List<MongoId>();
+        return CollectNamedItems(locales, "coin", "bitcoin");
+    }
+
+    private List<MongoId> CollectNamedItems(Dictionary<string, string> locales, params string[] needles)
+    {
+        var matches = new List<MongoId>();
 
         foreach (var (id, item) in templateTable.Items)
         {
@@ -154,14 +161,17 @@ public class KeyringsLoader(
             }
 
             var name = locales.GetValueOrDefault($"{id} Name", item.Name ?? string.Empty);
-            if (name.Contains("coin", StringComparison.OrdinalIgnoreCase)
-                || name.Contains("bitcoin", StringComparison.OrdinalIgnoreCase))
+            foreach (var needle in needles)
             {
-                coins.Add(id);
+                if (name.Contains(needle, StringComparison.OrdinalIgnoreCase))
+                {
+                    matches.Add(id);
+                    break;
+                }
             }
         }
 
-        return coins;
+        return matches;
     }
 
     private void CreateSlotItem(
@@ -211,7 +221,7 @@ public class KeyringsLoader(
         EnsureCreated(customItemService.CreateItemFromClone(clone), name);
     }
 
-    private void CreateMasterCase(List<MongoId> dogtags, List<MongoId> coins)
+    private void CreateMasterCase(List<MongoId> dogtags, List<MongoId> coins, List<MongoId> wallets, List<MongoId> dogtagCases)
     {
         var keyCase = templateTable.Items[ItemIds.KeyCase];
         var width = keyCase.Properties?.Width ?? 3;
@@ -224,6 +234,29 @@ public class KeyringsLoader(
         }
 
         grids.Add(CreateUniqueGrid(ItemIds.MasterKeyCase, "keycards", ItemIds.MasterKeycardHolder));
+
+        var walletFilter = new HashSet<MongoId> { BaseClasses.MONEY };
+        foreach (var wallet in wallets)
+        {
+            walletFilter.Add(wallet);
+        }
+
+        var dogtagFilter = new HashSet<MongoId> { ItemIds.Dogtags };
+        foreach (var dogtagCase in dogtagCases)
+        {
+            dogtagFilter.Add(dogtagCase);
+        }
+
+        for (var i = 0; i < ItemIds.WalletGridIds.Length; i++)
+        {
+            grids.Add(CreateFilteredGrid($"wallet_{i}", walletFilter));
+        }
+
+        for (var i = 0; i < ItemIds.DogtagGridIds.Length; i++)
+        {
+            grids.Add(CreateFilteredGrid($"dogtag_{i}", dogtagFilter));
+        }
+
         grids.Add(CreateOverflowGrid(dogtags, coins));
 
         var clone = new NewItemFromCloneDetails
@@ -238,7 +271,7 @@ public class KeyringsLoader(
             Locales = EnglishLocale(
                 "Master Keyrings Case",
                 "Master Keyrings Case",
-                "A master keyrings case with a dedicated pocket for every map keyring and the master keycard holder, plus an overflow grid for spare keys, modded keys, keycards, money, coins, and dogtags."),
+                "A master keyrings case with a dedicated pocket for every map keyring and the master keycard holder, four wallet and currency pockets, three dogtag pockets, and an overflow grid for spare keys, modded keys, keycards, money, coins, and dogtags."),
             OverrideProperties = new TemplateItemProperties
             {
                 Name = "master_key_case",
@@ -314,6 +347,34 @@ public class KeyringsLoader(
         };
     }
 
+    private static Grid CreateFilteredGrid(string name, IEnumerable<MongoId> allowed)
+    {
+        return new Grid
+        {
+            Id = StableIds.For($"{ItemIds.MasterKeyCase}.grid.{name}"),
+            Name = name,
+            Parent = ItemIds.MasterKeyCase,
+            Prototype = GridPrototype,
+            Properties = new GridProperties
+            {
+                CellsH = 1,
+                CellsV = 1,
+                MinCount = 0,
+                MaxCount = 0,
+                MaxWeight = 0,
+                IsSortingTable = false,
+                Filters =
+                [
+                    new GridFilter
+                    {
+                        Filter = allowed.ToHashSet(),
+                        ExcludedFilter = []
+                    }
+                ]
+            }
+        };
+    }
+
     private static Grid CreateOverflowGrid(List<MongoId> dogtags, List<MongoId> coins)
     {
         var filter = new HashSet<MongoId>
@@ -343,7 +404,7 @@ public class KeyringsLoader(
             Properties = new GridProperties
             {
                 CellsH = columns + 1,
-                CellsV = 5,
+                CellsV = 4,
                 MinCount = 0,
                 MaxCount = 0,
                 MaxWeight = 0,

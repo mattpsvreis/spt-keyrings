@@ -11,7 +11,7 @@ public record ModMetadata : IModMetadata
     public string Name { get; init; } = "Keyrings";
     public string Author { get; init; } = "Dark";
     public List<string>? Contributors { get; init; }
-    public Version Version { get; init; } = new("1.0.0");
+    public Version Version { get; init; } = new("1.1.0");
     public Range SptVersion { get; init; } = new("~5.0.0");
     public bool HasPrepatcher { get; init; }
     public List<string>? Incompatibilities { get; init; }

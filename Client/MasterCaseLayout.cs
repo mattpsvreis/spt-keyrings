@@ -33,6 +33,8 @@ internal static class MasterCaseLayout
         }
 
         var pockets = new List<GridView>();
+        var wallets = new List<GridView>();
+        var dogtags = new List<GridView>();
         GridView overflow = null;
         foreach (var gridView in gridViews)
         {
@@ -43,13 +45,28 @@ internal static class MasterCaseLayout
 
             if (gridView.Grid.GridWidth == 1 && gridView.Grid.GridHeight == 1)
             {
-                pockets.Add(gridView);
+                if (GridAllows(gridView.Grid, ItemIds.Roubles) || GridAllows(gridView.Grid, ItemIds.Money))
+                {
+                    wallets.Add(gridView);
+                }
+                else if (GridAllows(gridView.Grid, ItemIds.Dogtags))
+                {
+                    dogtags.Add(gridView);
+                }
+                else
+                {
+                    pockets.Add(gridView);
+                }
             }
             else if (overflow == null)
             {
                 overflow = gridView;
             }
         }
+
+        var utility = new List<GridView>(wallets.Count + dogtags.Count);
+        utility.AddRange(wallets);
+        utility.AddRange(dogtags);
 
         if (pockets.Count == 0 || overflow == null)
         {
@@ -60,15 +77,7 @@ internal static class MasterCaseLayout
         _applying = true;
         try
         {
-            foreach (var layout in window._containedGrids.GetComponentsInChildren<LayoutGroup>(true))
-            {
-                layout.enabled = false;
-            }
-
-            foreach (var fitter in window._containedGrids.GetComponentsInChildren<ContentSizeFitter>(true))
-            {
-                fitter.enabled = false;
-            }
+            FreezeLayoutsExceptItemViews(window._containedGrids.transform);
 
             var columns = (pockets.Count + 1) / 2;
             var firstPocket = RootRect(pockets[0], window._containedGrids.transform);
@@ -84,17 +93,33 @@ internal static class MasterCaseLayout
             }
 
             var rows = (pockets.Count + columns - 1) / columns;
+            var nextY = rows * (pocketHeight + gap);
+            if (utility.Count > 0)
+            {
+                for (var i = 0; i < utility.Count; i++)
+                {
+                    Place(RootRect(utility[i], window._containedGrids.transform), i * (pocketWidth + gap), nextY);
+                }
+
+                nextY += pocketHeight + gap;
+            }
+
             var overflowRect = RootRect(overflow, window._containedGrids.transform);
-            var overflowY = rows * (pocketHeight + gap) + 4f;
+            var overflowY = nextY + 4f;
             Place(overflowRect, 0f, overflowY);
 
             var pocketRowWidth = columns * pocketWidth + Math.Max(0, columns - 1) * gap;
-            var contentWidth = Math.Max(pocketRowWidth, overflowRect.rect.width);
-            var contentHeight = overflowY + Math.Max(overflowRect.rect.height, CellSize() * 5f);
+            var utilityRowWidth = utility.Count > 0
+                ? utility.Count * pocketWidth + Math.Max(0, utility.Count - 1) * gap
+                : 0f;
+            var contentWidth = Math.Max(Math.Max(pocketRowWidth, utilityRowWidth), overflowRect.rect.width);
+            var contentHeight = overflowY + Math.Max(overflowRect.rect.height, CellSize() * 4f);
             FitWindow(window, contentWidth, contentHeight);
 
+            MasterCaseSlotIcons.Apply(pockets, wallets, dogtags);
+
             var windowRect = window.RectTransform;
-            LogOnce($"Master case laid out as {columns} columns by {rows} pocket rows, then the overflow grid. Window {windowRect.rect.width:0}x{windowRect.rect.height:0}.");
+            LogOnce($"Master case laid out as {columns} columns by {rows} pocket rows, {utility.Count} wallet and dogtag slots, then the overflow grid. Window {windowRect.rect.width:0}x{windowRect.rect.height:0}.");
         }
         finally
         {
@@ -170,6 +195,48 @@ internal static class MasterCaseLayout
         foreach (var fitter in rect.GetComponents<ContentSizeFitter>())
         {
             fitter.enabled = false;
+        }
+    }
+
+    private static void FreezeLayoutsExceptItemViews(Transform root)
+    {
+        if (root == null)
+        {
+            return;
+        }
+
+        if (root.GetComponent<ItemView>() != null)
+        {
+            RestoreItemViewLayouts(root);
+            return;
+        }
+
+        foreach (var layout in root.GetComponents<LayoutGroup>())
+        {
+            layout.enabled = false;
+        }
+
+        foreach (var fitter in root.GetComponents<ContentSizeFitter>())
+        {
+            fitter.enabled = false;
+        }
+
+        for (var i = 0; i < root.childCount; i++)
+        {
+            FreezeLayoutsExceptItemViews(root.GetChild(i));
+        }
+    }
+
+    private static void RestoreItemViewLayouts(Transform itemView)
+    {
+        foreach (var layout in itemView.GetComponentsInChildren<LayoutGroup>(true))
+        {
+            layout.enabled = true;
+        }
+
+        foreach (var fitter in itemView.GetComponentsInChildren<ContentSizeFitter>(true))
+        {
+            fitter.enabled = true;
         }
     }
 
@@ -299,6 +366,32 @@ internal static class MasterCaseLayout
     private static bool IsMasterCase(CompoundItem item)
     {
         return item.StringTemplateId == ItemIds.MasterKeyCase || item.TemplateId == ItemIds.MasterKeyCase;
+    }
+
+    private static bool GridAllows(EFT.InventoryLogic.Grid grid, string templateId)
+    {
+        if (grid?.Filters == null || string.IsNullOrEmpty(templateId))
+        {
+            return false;
+        }
+
+        foreach (var filter in grid.Filters)
+        {
+            if (filter?.Filter == null)
+            {
+                continue;
+            }
+
+            foreach (var allowed in filter.Filter)
+            {
+                if (allowed.ToString() == templateId)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     private static RectTransform RootRect(GridView gridView, Transform gridsRoot)
