@@ -28,6 +28,8 @@ The empty case, rings, and holder are banned from the flea. They are sold at LL1
 - Linked search on an empty keyring or holder slot filters the flea to that slot's key or keycard. You can also just linked search the whole keyring or holder itself and you will get all linked keys/cards.
 - The keyrings and keycard holder are Flea Banned, and the way to get them is through trader barters available at LL1. Each keyring and the holder cost goods worth about 2,000,000₽. The master case costs goods worth about 5,000,000₽. (these values are derived from Fums' BetterFlea. Thanks!)
 
+![ingame](https://i.imgur.com/SvqtAnl.png)
+
 > **Current release — v1.0.0**
 >
 > This is the first release. The case layout, unique slots, flea blacklist, and trader barters are in place.
@@ -238,7 +240,19 @@ The Other keyring and the master keycard holder only get unique slots for items 
 
 **Can I remove Keyrings mid-profile?**
 
-ake the case, rings, holder, and any keys stored in them out of the profile first, then stop the server and the game, then remove `SPT_Runtime/user/mods/Keyrings/` and `BepInEx/plugins/Keyrings/`. The next start loads the database without those items. SPT 5.0 has introduced the ability to remove mods and holding the custom items in a 'void' per-se where the next time you bring back the mod, your items are sent back to you through mail.
+Take the case, rings, holder, and any keys stored in them out of the profile first, then stop the server and the game, then remove `SPT_Runtime/user/mods/Keyrings/` and `BepInEx/plugins/Keyrings/`. The next start loads the database without those items. SPT 5.0 has introduced the ability to remove mods and holding the custom items in a 'void' per-se where the next time you bring back the mod, your items are sent back to you through mail.
+
+**Why this instead of Gilded Key Storage?**
+
+Currently, Gilded Key Storage doesn't properly distribute the keys on a per-map basis, having instead three keyrings with mixed maps. Its a personal preference, really. I feel like my approach does a better job at organizaing your keys.
+
+**Why this instead of Keymaster?**
+
+Keymaster is built specifically on the concept of automatically managing what keys you have with you at all times per the map you chose for your next raid. Frankly, I find that a bit invasive and prefer to have total manual control, or if I damn wish so, to have all my keys on me regardless if I need them for the current map or not.
+
+**Why this instead of KeycardPouch**
+
+I tried KeycardPouch, but it being a dedicated space in my gear screen with collapsible tabs didn't feel good to me, it didn't feel natural, and I didn't enjoy the workflow of it. I am mostly familiar with how Gilded Key Storage did things, but I have grown a bit tired of how poorly it handles organization though.
 
 ### Credits & License
 
