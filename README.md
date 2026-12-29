@@ -31,7 +31,7 @@ The empty case, rings, and holder are banned from the flea. They are sold at LL1
 - Linked search on an empty keyring or holder slot filters the flea to that slot's key or keycard. You can also just linked search the whole keyring or holder itself and you will get all linked keys/cards.
 - The keyrings and keycard holder are Flea Banned, and the way to get them is through trader barters available at LL1. Each keyring and the holder cost goods worth about 800,000₽. The master case costs goods worth about 2,000,000₽. (these values are derived from Fums' BetterFlea. Thanks!)
 
-![ingame](https://i.imgur.com/SvqtAnl.png)
+![ingame](https://i.imgur.com/tyP1X1P.gif)
 
 > **Current release — v1.1.0**
 >
