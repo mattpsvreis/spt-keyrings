@@ -1,0 +1,10 @@
+{
+  "manifest": [
+    {
+      "key": "keyring.bundle",
+      "dependencyKeys": [
+        "shaders"
+      ]
+    }
+  ]
+}

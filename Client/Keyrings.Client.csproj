@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>Keyrings.Client</AssemblyName>
+    <RootNamespace>Dark.Keyrings.Client</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <SptDir Condition="'$(SptDir)' == ''">D:\SPT_5.0\</SptDir>
+    <ClientModDir>$(SptDir)BepInEx\plugins\Keyrings\</ClientModDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.*" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="EscapeFromTushonka.GameLibs" Version="1.3.5.1-*" PrivateAssets="all" />
+    <PackageReference Include="SPTushonka.Modules" Version="5.0.0-pre.*" IncludeAssets="compile" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\ItemIds.cs" Link="Shared\ItemIds.cs" />
+  </ItemGroup>
+
+  <Target Name="DeployToSPT" AfterTargets="Build" Condition="Exists('$(SptDir)BepInEx\plugins')">
+    <MakeDir Directories="$(ClientModDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ClientModDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

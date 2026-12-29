@@ -1,0 +1,17 @@
+[Bb]in/
+[Oo]bj/
+[Rr]elease/
+release/
+*.user
+*.suo
+.vs/
+*.DotSettings.user
+*.log
+[Ll]ogs/
+Thumbs.db
+Desktop.ini
+.DS_Store
+_keys_dump.txt
+_dump_keys.py
+_classify.py
+CustomAssets/

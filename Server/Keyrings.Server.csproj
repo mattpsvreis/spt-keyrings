@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <OutputType>Library</OutputType>
+    <AssemblyName>Keyrings.Server</AssemblyName>
+    <RootNamespace>Dark.Keyrings.Server</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <SptDir Condition="'$(SptDir)' == ''">D:\SPT_5.0\</SptDir>
+    <ServerModDir>$(SptDir)SPT_Runtime\user\mods\Keyrings\</ServerModDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SPTushonka.Common" Version="5.0.0-pre.*" />
+    <PackageReference Include="SPTushonka.DI" Version="5.0.0-pre.*" />
+    <PackageReference Include="SPTushonka.Reflection" Version="5.0.0-pre.*" />
+    <PackageReference Include="SPTushonka.Server.Core" Version="5.0.0-pre.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\ItemIds.cs" Link="Shared\ItemIds.cs" />
+    <None Include="..\bundles.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\bundles\keyring.bundle" CopyToOutputDirectory="PreserveNewest" Link="bundles\keyring.bundle" />
+  </ItemGroup>
+
+  <Target Name="DeployToSPT" AfterTargets="Build" Condition="Exists('$(SptDir)SPT_Runtime\user\mods')">
+    <MakeDir Directories="$(ServerModDir)bundles" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ServerModDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\bundles.json" DestinationFolder="$(ServerModDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\bundles\keyring.bundle" DestinationFolder="$(ServerModDir)bundles" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
