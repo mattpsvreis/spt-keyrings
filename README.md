@@ -33,9 +33,9 @@ The empty case, rings, and holder are banned from the flea. They are sold at LL1
 
 ![ingame](https://i.imgur.com/tyP1X1P.gif)
 
-> **Current release — v1.2.1**
+> **Current release — v1.2.0**
 >
-> Fixed bot rigs and pockets spawning empty. The overflow grid still accepts every Barter items > Valuables item, including the Lega Medal.
+> The overflow grid now accepts every Barter items > Valuables item, including the Lega Medal. Bot rigs and pockets keep their loot.
 
 {.is-info}
 

@@ -6,7 +6,7 @@ using SPTushonka.Reflection.Patching;
 
 namespace Dark.Keyrings.Client;
 
-[BepInPlugin("com.dark.keyrings", "Keyrings", "1.2.1")]
+[BepInPlugin("com.dark.keyrings", "Keyrings", "1.2.0")]
 [BepInDependency("com.sptushonka.core")]
 public class Plugin : BasePlugin
 {

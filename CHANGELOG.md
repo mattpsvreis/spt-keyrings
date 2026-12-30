@@ -1,16 +1,14 @@
 # Changelog
 
-## 1.2.1 - 2026-12-29
-
-### Fixed
-
-- Bot rigs and pockets spawned empty because Keyrings added its items to every container filter that already accepted all items. SPT bot generation treats a filter of only the base Item class as allow-all, and the extra IDs made that check fail. Backpacks could still fill when another mod had already cleared their filters.
-
 ## 1.2.0 - 2026-12-29
 
 ### Added
 
 - Overflow grid accepts every Barter items > Valuables handbook item, including the Lega Medal, Physical Bitcoin, figurines, and the other valuables in that category.
+
+### Fixed
+
+- Bot rigs and pockets spawned empty because Keyrings added its items to every container filter that already accepted all items. SPT bot generation treats a filter of only the base Item class as allow-all, and the extra IDs made that check fail. Backpacks could still fill when another mod had already cleared their filters.
 
 ## 1.1.0 - 2026-12-29
 
