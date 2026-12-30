@@ -14,7 +14,7 @@ The case, rings, and holder are sold separetly, and they come empty.
 
 #### About
 
-Open the **Master Keyrings Case** (a 3x2 item) to see a unique slot for each keyring, categorized per map, and one slot for the master keycard holder, which houses all the keycards in the game. Under that double row sits a third row with four wallet and currency pockets and three dogtag pockets. Below that is an 8x4 overflow grid for spare keys, modded keys, keycards, money, coins, and dogtags. Empty unique slots show a faded item icon so the pocket type is easy to read.
+Open the **Master Keyrings Case** (a 3x2 item) to see a unique slot for each keyring, categorized per map, and one slot for the master keycard holder, which houses all the keycards in the game. Under that double row sits a third row with four wallet and currency pockets and three dogtag pockets. Below that is an 8x4 overflow grid for spare keys, modded keys, keycards, money, coins, dogtags, and Barter items > Valuables. Empty unique slots show a faded item icon so the pocket type is easy to read.
 
 The empty case, rings, and holder are banned from the flea. They are sold at LL1 as barters by the trader that I personally thought fits the best on a lore basis.
 
@@ -27,15 +27,15 @@ The empty case, rings, and holder are banned from the flea. They are sold at LL1
 - Four wallet and currency pockets that accept money and wallets. Place RUB, EUR, USD, GP, or a wallet yourself and use the vanilla item label to mark each pocket.
 - Three dogtag pockets that accept dogtags and dogtag cases. Sort USEC, BEAR, BD, or other tags the same way, with vanilla item labels.
 - Empty unique slots show a faded vanilla item icon for the keyring, holder, wallet, or dogtag that belongs there.
-- Overflow grid that accepts spare keys, modded keys, keycards, money, coins, and dogtags.
+- Overflow grid that accepts spare keys, modded keys, keycards, money, coins, dogtags, and every Barter items > Valuables item, including the Lega Medal.
 - Linked search on an empty keyring or holder slot filters the flea to that slot's key or keycard. You can also just linked search the whole keyring or holder itself and you will get all linked keys/cards.
 - The keyrings and keycard holder are Flea Banned, and the way to get them is through trader barters available at LL1. Each keyring and the holder cost goods worth about 800,000₽. The master case costs goods worth about 2,000,000₽. (these values are derived from Fums' BetterFlea. Thanks!)
 
 ![ingame](https://i.imgur.com/tyP1X1P.gif)
 
-> **Current release — v1.1.0**
+> **Current release — v1.2.1**
 >
-> The Master Keyrings Case now has a third row with four wallet and currency pockets and three dogtag pockets, an 8x4 overflow grid, faded icons on empty unique slots, and a fix for clipped money stack labels. Keyring and holder barters now target about 800,000₽, and the master case targets about 2,000,000₽.
+> Fixed bot rigs and pockets spawning empty. The overflow grid still accepts every Barter items > Valuables item, including the Lega Medal.
 
 {.is-info}
 
@@ -45,7 +45,7 @@ The empty case, rings, and holder are banned from the flea. They are sold at LL1
 
 Keyrings adds new items. Vanilla keys, keycards, the vanilla key case, and the vanilla key tool stay as they are.
 
-The new case, rings, and holder are allowed in containers that already accept keys or key cases, including the vanilla key case and key tool.
+The new case, rings, and holder are allowed in containers that already accept keys or key cases, including the vanilla key case and key tool. Containers that already accept every item, such as rigs, pockets, and backpacks, keep their original filters.
 
 A modded mechanical key is sorted onto a map ring when its name or description matches that map. Keys that do not match go on the Other keyring. The Other keyring and the master keycard holder only get unique slots for items already in the database when Keyrings loads. Extra modded keys and keycards can still go in the overflow grid.
 
@@ -71,7 +71,7 @@ A modded mechanical key is sorted onto a map ring when its name or description m
 
 ### Getting started
 
-Buy the empty case from Jaeger, then buy the rings and holder from the traders below. Put each ring in its matching case pocket. Use the third row for wallets, currencies, and dogtags, and label those pockets yourself. Open a ring or the holder to see which keys and cards you still need. Linked search on an empty slot opens the flea filtered to that key or card.
+Buy the empty case from Jaeger, then buy the rings and holder from the traders below. Put each ring in its matching case pocket. Use the third row for wallets, currencies, and dogtags, and label those pockets yourself. Spare keys, money, coins, dogtags, and valuables such as the Lega Medal go in the overflow grid. Open a ring or the holder to see which keys and cards you still need. Linked search on an empty slot opens the flea filtered to that key or card.
 
 | Trader | Items |
 | --- | --- |

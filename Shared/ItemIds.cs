@@ -29,6 +29,7 @@ internal static class ItemIds
     public const string RailMount = "5a9d6d00a2750c5c985b5305";
 
     public const string HandbookStorage = "5b5f6fa186f77409407a7eb7";
+    public const string HandbookValuables = "5b47574386f77428ca22b2f1";
     public const string Roubles = "5449016a4bdc2d6f028b456f";
     public const string Dollars = "5696686a4bdc2da3298b456a";
     public const string Money = "543be5dd4bdc2deb348b4569";
