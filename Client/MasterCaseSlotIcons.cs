@@ -121,19 +121,21 @@ internal static class MasterCaseSlotIcons
 
     private static string UniqueTemplate(EFT.InventoryLogic.Grid grid)
     {
-        if (grid?.Filters == null)
+        var filters = grid?.Filters;
+        if (filters == null)
         {
             return null;
         }
 
-        foreach (var filter in grid.Filters)
+        foreach (var filter in filters)
         {
-            if (filter?.Filter == null)
+            var allowedItems = filter?.Filter;
+            if (allowedItems == null)
             {
                 continue;
             }
 
-            foreach (var allowed in filter.Filter)
+            foreach (var allowed in allowedItems)
             {
                 var templateId = allowed.ToString();
                 if (ItemIds.IsSlotItem(templateId))
@@ -182,23 +184,26 @@ public class MasterCaseSlotIcon : MonoBehaviour
             return;
         }
 
-        var occupied = IsOccupied(_gridView);
-        if (occupied)
+        var sprite = IsOccupied(_gridView) ? null : MasterCaseSlotIcons.ResolveSprite(_templateId);
+        var visible = sprite != null;
+        if (visible && _image.sprite != sprite)
         {
-            _image.enabled = false;
-            return;
+            _image.sprite = sprite;
         }
 
-        var sprite = MasterCaseSlotIcons.ResolveSprite(_templateId);
-        if (sprite == null)
+        if (_image.enabled != visible)
         {
-            _image.enabled = false;
-            return;
+            _image.enabled = visible;
         }
 
-        _image.sprite = sprite;
-        _image.enabled = true;
-        transform.SetAsFirstSibling();
+        if (visible)
+        {
+            var current = transform;
+            if (current.GetSiblingIndex() != 0)
+            {
+                current.SetAsFirstSibling();
+            }
+        }
     }
 
     private static bool IsOccupied(GridView gridView)

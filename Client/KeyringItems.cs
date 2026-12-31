@@ -11,23 +11,25 @@ internal static class KeyringItems
     public static string ResolveUniqueSlotTemplate(string parentTpl, string slotId)
     {
         var factory = Singleton<ItemFactory>.Instance;
-        if (factory?.ItemTemplates == null)
+        var templates = factory?.ItemTemplates;
+        if (templates == null)
         {
             return null;
         }
 
-        if (!factory.ItemTemplates.TryGetValue(parentTpl, out var template))
+        if (!templates.TryGetValue(parentTpl, out var template))
         {
             return null;
         }
 
         var compoundTemplate = template.TryCast<CompoundItemTemplate>();
-        if (compoundTemplate?.Slots == null)
+        var slots = compoundTemplate?.Slots;
+        if (slots == null)
         {
             return null;
         }
 
-        foreach (var slot in compoundTemplate.Slots)
+        foreach (var slot in slots)
         {
             if (slot == null)
             {
@@ -48,20 +50,22 @@ internal static class KeyringItems
 
     private static string GetUniqueFilterTemplate(Slot slot)
     {
-        if (slot.Filters == null || slot.Filters.Length == 0)
+        var filters = slot.Filters;
+        if (filters == null || filters.Length == 0)
         {
             return null;
         }
 
         string uniqueTpl = null;
-        foreach (var filter in slot.Filters)
+        foreach (var filter in filters)
         {
-            if (filter?.Filter == null)
+            var allowedItems = filter?.Filter;
+            if (allowedItems == null)
             {
                 continue;
             }
 
-            foreach (var allowed in filter.Filter)
+            foreach (var allowed in allowedItems)
             {
                 var tpl = allowed.ToString();
                 if (string.IsNullOrEmpty(tpl))

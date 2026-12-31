@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 - 2026-12-31
+
+- Avoid redundant sprite, visibility and layer changes. Handle missing item templates and slot or grid filters on inventory checks.
+
 ## 1.2.0 - 2026-12-29
 
 ### Added

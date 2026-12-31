@@ -475,8 +475,8 @@ public class KeyringsLoader(
 
             foreach (var grid in item.Properties.Grids)
             {
-                var filters = grid.Properties?.Filters?.ToList();
-                if (filters is null || filters.Count == 0)
+                var filters = grid.Properties?.Filters;
+                if (filters is null)
                 {
                     continue;
                 }
